@@ -1,0 +1,1 @@
+(()=>{document.querySelectorAll('[data-detail]').forEach(el=>{const go=()=>{const [type,id]=el.dataset.detail.split(':');window.open(`project-detail.html?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`,'_blank','noopener');};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});})();

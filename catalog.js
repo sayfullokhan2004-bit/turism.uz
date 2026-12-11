@@ -1,0 +1,10 @@
+(()=>{
+ const grid=document.getElementById('destinationGrid'); if(!grid||!window.HERITAGE_PLACES)return;
+ const labels={uz:['Batafsil maʼlumot','Barcha tarixiy obidalar','OBIDA'],en:['Explore details','All historical landmarks','LANDMARK'],ru:['Подробнее','Все исторические памятники','ПАМЯТНИК']};
+ function render(){const lang=document.getElementById('languageSelect')?.value||'uz';const l=labels[lang]||labels.uz;
+ grid.innerHTML=window.HERITAGE_PLACES.map((p,i)=>`<article class="destination-card"><a class="destination-image heritage-image" href="place.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener" aria-label="${p.title} — ${l[0]}"><span class="place-index">${String(i+1).padStart(2,'0')} / ${p.city.toUpperCase()}</span><span class="heritage-symbol">${p.symbol}</span><span class="image-open">↗</span></a><div class="destination-info"><div class="place-meta"><span>${p.city.toUpperCase()}</span><span>${p.period.toUpperCase()}</span></div><h3>${lang==='en'?p.en:lang==='ru'?p.ru:p.title}</h3><p>${lang==='en'?p.description_en:lang==='ru'?p.description_ru:p.description}</p><a class="discover-button" href="place.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener"><span>${l[0]}</span><b>↗</b></a></div></article>`).join('');
+ const heading=document.querySelector('#destinations .section-heading h2'); if(heading)heading.innerHTML=lang==='en'?'Discover Uzbekistan’s <span>living history.</span>':lang==='ru'?'Откройте <span>историю Узбекистана.</span>':'O‘zbekistonning <span>tirik tarixini kashf eting.</span>';
+ const intro=document.querySelector('#destinations .section-heading>p');if(intro)intro.textContent=lang==='en'?'Choose a landmark to open a dedicated page with its history, architecture and visitor notes.':lang==='ru'?'Выберите памятник, чтобы открыть отдельную страницу с историей, архитектурой и советами посетителям.':'Obidani tanlang — uning tarixi, meʼmorchiligi va tashrif bo‘yicha tavsiyalari alohida sahifada ochiladi.';
+ }
+ render();document.getElementById('languageSelect')?.addEventListener('change',render);
+})();
